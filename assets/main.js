@@ -1,1 +1,69 @@
-document.addEventListener("DOMContentLoaded",()=>{const y=document.querySelector("#year");if(y)y.textContent=new Date().getFullYear();const t=document.querySelector(".toggle"),n=document.querySelector("nav");if(t&&n)t.addEventListener("click",()=>n.classList.toggle("open"));const f=document.querySelector("#audit-form");if(f)f.addEventListener("submit",e=>{e.preventDefault();const to=window.NELAR_CONFIG?.contactEmail||"";if(!to||to.includes("REPLACE_WITH")){document.querySelector("#form-note").textContent="Add your contact email in assets/config.js before using this form.";return}const d=new FormData(f);const body=encodeURIComponent(`Name: ${d.get("name")}\nEmail: ${d.get("email")}\nCompany: ${d.get("company")}\nServers: ${d.get("servers")}\n\n${d.get("message")}`);location.href=`mailto:${to}?subject=${encodeURIComponent("NELAR — Free server audit request")}&body=${body}`})});
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Mise à jour de l'année
+  const year = document.querySelector("#year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Menu mobile
+  const toggle = document.querySelector(".toggle");
+  const nav = document.querySelector("nav");
+
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      nav.classList.toggle("open");
+    });
+  }
+
+  // Formulaire d'audit NELAR
+  const form = document.querySelector("#audit-form");
+  const note = document.querySelector("#form-note");
+
+  if (form) {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const submitButton = form.querySelector('[type="submit"]');
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Envoi en cours...";
+      }
+
+      if (note) note.textContent = "";
+
+      try {
+        const response = await fetch(
+          "https://formspree.io/f/xjywyzol",
+          {
+            method: "POST",
+            body: new FormData(form),
+            headers: {
+              Accept: "application/json"
+            }
+          }
+        );
+
+        if (!response.ok) {
+          throw new Error("Erreur lors de l'envoi");
+        }
+
+        form.reset();
+
+        if (note) {
+          note.textContent =
+            "Merci ! Votre demande d'audit a bien été envoyée.";
+        }
+      } catch (error) {
+        if (note) {
+          note.textContent =
+            "Échec de l'envoi. Veuillez réessayer.";
+        }
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = "Préparez ma demande";
+        }
+      }
+    });
+  }
+});
