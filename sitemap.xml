@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://nelar.tech/</loc></url>
-  <url><loc>https://nelar.tech/monitoring.html</loc></url>
-  <url><loc>https://nelar.tech/security.html</loc></url>
-  <url><loc>https://nelar.tech/infrastructure.html</loc></url>
-  <url><loc>https://nelar.tech/pricing.html</loc></url>
-  <url><loc>https://nelar.tech/about.html</loc></url>
-  <url><loc>https://nelar.tech/contact.html</loc></url>
+  <url><loc>https://www.nelar.tech/</loc></url>
+  <url><loc>https://www.nelar.tech/monitoring</loc></url>
+  <url><loc>https://www.nelar.tech/security</loc></url>
+  <url><loc>https://www.nelar.tech/infrastructure</loc></url>
+  <url><loc>https://www.nelar.tech/pricing</loc></url>
+  <url><loc>https://www.nelar.tech/about</loc></url>
+  <url><loc>https://www.nelar.tech/contact</loc></url>
 </urlset>
